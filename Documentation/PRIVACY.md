@@ -33,6 +33,12 @@ The App stores the following data **locally on your device only**:
 
 This data never leaves your device and is not accessible to us.
 
+The bundled `PrivacyInfo.xcprivacy` manifest declares app-local preference storage
+using Apple's UserDefaults approved reason `CA92.1`. It declares no tracking or
+off-device data collection by Year View. This manifest describes the shipping
+implementation, not a blanket approval for future integrations; revisit it
+when introducing any SDK or completing the experimental direct Google flow.
+
 ## Calendar Data Access
 
 ### Apple Calendar (EventKit)

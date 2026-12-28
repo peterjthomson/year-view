@@ -27,8 +27,9 @@ Year View is intentionally read-only: it displays events from Apple Calendar (Ev
 
 ### Requirements
 
-- Xcode 15+
-- iOS 17+ / macOS 14+
+- Xcode 26 or newer recommended for development and modern icon tooling
+- App deployment remains iOS/iPadOS 17+ and macOS 14+
+- No third-party Swift packages
 
 ### Open the project
 
@@ -42,4 +43,6 @@ Main target:
 
 ## CI
 
-GitHub Actions builds the iOS and macOS app and runs the unit test suite via `.github/workflows/ci.yml`.
+GitHub Actions builds the iOS and macOS app and runs the unit test suite on macOS 26 runners via `.github/workflows/ci.yml`. See [Getting started](Documentation/GETTING_STARTED.md) for the unsigned build and test commands, and [app icons](Documentation/APP-ICONS.md) for icon maintenance.
+
+Release signing and publication are separate from CI.

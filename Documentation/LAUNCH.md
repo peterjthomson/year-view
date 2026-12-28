@@ -1,4 +1,4 @@
-# Release Checklist (v1.3 Release Candidate)
+# Release Checklist
 
 This doc is focused on shipping **Year View** (iOS + macOS) from this repo, with a bias toward **P0 launch blockers** and "things App Review will ask about".
 
@@ -12,7 +12,7 @@ This doc is focused on shipping **Year View** (iOS + macOS) from this repo, with
   - Denied path (what does user see?)
   - "Limited / writeOnly" edge cases on iOS 17+ (you currently request full access)
 - **Decide what "Google Calendar (Direct API)" means for v1**
-  - If it's not user-facing and not tested end-to-end, remove it or feature-flag it off for 1.0.
+  - Direct Google API is experimental, not a shipping feature; use EventKit for calendars configured in Apple Calendar.
 
 ## P0: App Store Connect requirements
 
@@ -22,9 +22,9 @@ This doc is focused on shipping **Year View** (iOS + macOS) from this repo, with
   - If you truly collect nothing, select "Data Not Collected".
   - Calendar access still requires clear explanation; it's local, but it is still user data.
 - **Required usage strings**
-  - iOS: `NSCalendarsUsageDescription` (already present in `YearView/Info.plist`)
+  - iOS/iPadOS 17+ and macOS 14+: `NSCalendarsFullAccessUsageDescription` in the built Info.plist; legacy key retained for compatibility.
 - **Screenshots**
-  - iPhone (6.7" and 6.5"), iPad (12.9"), macOS
+  - See current [Apple screenshot specifications](https://developer.apple.com/help/app-store-connect/reference/app-information/screenshot-specifications) for the required device sizes.
 
 See [APP-STORE.md](APP-STORE.md) for detailed App Store Connect settings.
 
@@ -49,4 +49,7 @@ You already have sandbox entitlements in `YearView/YearView.entitlements` includ
 - **Crash-free "Help / Feedback / Privacy Policy" links**
 - **Accessibility pass** (VoiceOver labels, Dynamic Type, contrast)
 - **Performance sanity** (year view with thousands of events)
-- **CI builds** (build all targets on macOS runners)
+- **CI builds** (build all targets on supported macOS 26 runners)
+- **Icon appearance** (validate default, dark and tinted on supported iOS/iPadOS; review modern macOS appearance and legacy fallback). See [APP-ICONS.md](APP-ICONS.md).
+
+For the version actually being released, use [release notes](RELEASE-NOTES.md) and the repository’s release protocol. CI success does not validate a signed, notarized download or an App Store submission.

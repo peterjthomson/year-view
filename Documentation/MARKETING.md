@@ -49,7 +49,9 @@ Your calendar data stays on your device. No accounts required. No tracking. No a
 ### Keywords
 calendar, year view, planner, schedule, yearly, annual, overview, planning, organizer, productivity
 
-### What's New (Version 1.3)
+### Historical What's New (Version 1.3)
+
+For the current release, use [RELEASE-NOTES.md](RELEASE-NOTES.md).
 All-day events are clearer in Month Rows, calendar changes refresh automatically, and appearance preferences now persist between launches. This release also improves calendar stability and performance.
 
 ---

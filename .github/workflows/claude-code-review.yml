@@ -31,7 +31,21 @@ jobs:
         with:
           fetch-depth: 1
 
+      - name: Check optional review credentials
+        id: review-token
+        shell: bash
+        env:
+          REVIEW_TOKEN: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
+        run: |
+          if [[ -n "$REVIEW_TOKEN" ]]; then
+            echo "configured=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "configured=false" >> "$GITHUB_OUTPUT"
+            echo "Claude review skipped: CLAUDE_CODE_OAUTH_TOKEN not configured." >> "$GITHUB_STEP_SUMMARY"
+          fi
+
       - name: Run Claude Code Review
+        if: steps.review-token.outputs.configured == 'true'
         id: claude-review
         uses: anthropics/claude-code-action@v1
         with:

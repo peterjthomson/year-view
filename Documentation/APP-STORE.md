@@ -75,30 +75,7 @@ Even though you select "Data Not Collected", App Review may ask about calendar a
 
 ## Screenshots Required
 
-### iPhone
-
-| Display Size | Dimensions | Devices |
-|--------------|------------|---------|
-| 6.7" | 1290 × 2796 | iPhone 15 Pro Max, 15 Plus, 14 Pro Max |
-| 6.5" | 1284 × 2778 | iPhone 14 Plus, 13 Pro Max, 12 Pro Max |
-
-**Note:** 6.7" screenshots also cover 6.1" devices. 6.5" screenshots are required for older devices.
-
-### iPad
-
-| Display Size | Dimensions | Devices |
-|--------------|------------|---------|
-| 12.9" (6th gen) | 2048 × 2732 | iPad Pro 12.9" |
-
-**Note:** 12.9" screenshots also cover 11" iPad Pro and iPad Air.
-
-### Mac
-
-| Dimensions | Notes |
-|------------|-------|
-| 1280 × 800 minimum | Up to 2880 × 1800 |
-
-**Recommended:** 2560 × 1600 (Retina-scaled)
+Consult the live [App Store Connect screenshot specifications](https://developer.apple.com/help/app-store-connect/reference/app-information/screenshot-specifications) at submission; accepted sizes and required device classes change. As of December 2026, iPhone needs an accepted 6.5-inch or 6.9-inch image and iPad needs a 13-inch image where applicable. Mac requires its own screenshots. Capture on synthetic calendars, never personal events.
 
 ### Screenshot Content
 
@@ -162,12 +139,9 @@ Provide a valid email for App Review to contact you if needed.
 
 ## Version Information
 
-### What's New (v1.3)
+### What's New
 
-- Clearer all-day event display in Month Rows
-- Automatic refresh when calendar data changes
-- Appearance and event display settings now persist between launches
-- Improved stability and performance for calendars with many events
+Derive the submission copy from [RELEASE-NOTES.md](RELEASE-NOTES.md) and the exact build being submitted. Do not promise an unreleased feature or mark issue #11 resolved solely on the automated regression tests.
 
 ### Promotional Text (170 chars, can be updated without new build)
 
@@ -181,9 +155,10 @@ Before uploading your build, verify:
 
 - [ ] **Version number** matches marketing version (e.g., 1.0)
 - [ ] **Build number** is incremented from any previous uploads
-- [ ] **App icon** is included (1024×1024 for iOS, all sizes for macOS)
+- [ ] **App icon** assets and appearance variants validate; see [APP-ICONS.md](APP-ICONS.md)
+- [ ] **Privacy manifest** is packaged with approved UserDefaults reason CA92.1; verify current SDK requirements before upload
 - [ ] **Launch screen** is configured (or uses SwiftUI automatic)
-- [ ] **Capabilities** match entitlements (Calendar, Network Client)
+- [ ] **Capabilities** match entitlements (Calendar, Network Client) and the built Info.plist includes `NSCalendarsFullAccessUsageDescription`
 - [ ] **Archive** is created with "Generic iOS Device" or "Any Mac"
 
 ### Entitlements Reminder
@@ -208,7 +183,7 @@ network client capabilities.
 **Prevention:** Year View provides clear value beyond the native Calendar app (year-at-a-glance visualization). Highlight this in marketing.
 
 ### 5. Missing App Icon
-**Prevention:** Add all required icon sizes before archiving.
+**Prevention:** Run the icon checks before archiving; inspect the installed icon in the relevant appearance modes.
 
 ---
 

@@ -27,15 +27,15 @@ Build from command line:
 # iOS simulator build
 xcodebuild build \
   -project YearView.xcodeproj \
-  -target YearView \
+  -scheme YearView \
   -sdk iphonesimulator \
-  -destination 'platform=iOS Simulator,name=iPhone 15' \
+  -destination 'generic/platform=iOS Simulator' \
   -configuration Debug
 
 # macOS build
 xcodebuild build \
   -project YearView.xcodeproj \
-  -target YearView \
+  -scheme YearView \
   -sdk macosx \
   -destination 'platform=macOS' \
   -configuration Debug
@@ -55,7 +55,7 @@ xcodebuild test \
 
 ### CI
 
-GitHub Actions builds both iOS (simulator) and macOS targets on every push/PR via `.github/workflows/ci.yml`.
+GitHub Actions builds both iOS (simulator) and macOS targets on every push/PR via `.github/workflows/ci.yml` on macOS 26. Use unsigned builds for local smoke tests and never grant Calendar access on a personal development account; see [Getting Started](Documentation/GETTING_STARTED.md).
 
 ## Architecture
 
@@ -202,7 +202,7 @@ When `displayedYear` changes, `CalendarViewModel` loads a full year of events. T
 - Events cached in memory for the year
 - Filtering happens via computed properties (`filteredEvents`)
 - Lazy SwiftUI grids prevent full re-renders
-- No image assets (SF Symbols only)
+- App icon is a checked-in asset catalog; in-app layout primarily uses native SwiftUI and SF Symbols
 
 ### Read-Only Philosophy
 

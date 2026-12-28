@@ -1,5 +1,15 @@
 # Release notes
 
+## 1.4.1 (build 6)
+
+- Update the Calendar permission description for current iOS and macOS versions and retain read-only Calendar access.
+- Prevent duplicate Calendar change observers when opening or reopening a window.
+- Add iOS/iPadOS dark and tinted icon appearances while preserving the existing default and macOS icon.
+- Include the required-reason privacy manifest for device-local preferences.
+- Keep supported operating-system versions unchanged.
+
+The developer release workflow and CI are modernized, and the final macOS ZIP is checked after notarization. These maintenance changes do not establish closure of the original #11 report.
+
 ## 1.4.0
 
 - Show multiple events in separate rows in the Months view when space permits

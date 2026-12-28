@@ -4,13 +4,17 @@ on:
   push:
   pull_request:
 
+permissions:
+  contents: read
+
 concurrency:
   group: ${{ github.workflow }}-${{ github.ref }}
   cancel-in-progress: true
 
 jobs:
   build:
-    runs-on: macos-14
+    runs-on: macos-26
+    timeout-minutes: 15
     strategy:
       fail-fast: false
       matrix:
@@ -27,6 +31,8 @@ jobs:
     steps:
       - name: Checkout
         uses: actions/checkout@v7
+        with:
+          persist-credentials: false
 
       - name: Xcode version
         run: xcodebuild -version
@@ -38,20 +44,32 @@ jobs:
           set -o pipefail
           xcodebuild build \
             -project YearView.xcodeproj \
-            -target "${{ matrix.target }}" \
+            -scheme "${{ matrix.target }}" \
             -sdk "${{ matrix.sdk }}" \
             -destination "${{ matrix.destination }}" \
             -configuration Debug \
+            -derivedDataPath .derivedData \
             CODE_SIGNING_ALLOWED=NO \
             CODE_SIGNING_REQUIRED=NO \
             CODE_SIGN_IDENTITY="" \
             | tee xcodebuild.log
 
+      - name: Verify built app metadata
+        env:
+          SDK: ${{ matrix.sdk }}
+        run: |
+          products=Debug
+          if [[ "$SDK" == "iphonesimulator" ]]; then products=Debug-iphonesimulator; fi
+          python3 scripts/check_project.py --app ".derivedData/Build/Products/$products/YearView.app"
+
   test:
-    runs-on: macos-14
+    runs-on: macos-26
+    timeout-minutes: 15
     steps:
       - name: Checkout
         uses: actions/checkout@v7
+        with:
+          persist-credentials: false
 
       - name: Unit tests
         run: |
@@ -61,7 +79,11 @@ jobs:
             -scheme YearView \
             -destination 'platform=macOS' \
             -configuration Debug \
+            -derivedDataPath .derivedData \
             CODE_SIGNING_ALLOWED=NO \
             CODE_SIGNING_REQUIRED=NO \
             CODE_SIGN_IDENTITY="" \
             | tee xcodebuild-test.log
+
+      - name: Project metadata and icon checks
+        run: python3 scripts/check_project.py

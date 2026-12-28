@@ -41,7 +41,7 @@ These requirements enable use of:
 - `Platform/` — macOS‑specific UI and commands
 
 ## Data Flow
-- Apple Calendar data flows through `EventKitService` into `CalendarViewModel`.
+- Apple Calendar data flows through `EventKitService` into `CalendarViewModel`. The current minimum OS versions use EventKit full-access authorization; the app remains read-only, and mutations happen in the native calendar app.
 - Google Calendar data can flow through `GoogleCalendarService` (experimental).
 - `CalendarViewModel` aggregates and filters events for UI consumption.
 - `YearView`, `DayDetailView`, and `CalendarSelectionView` consume view model state.

@@ -4,10 +4,10 @@ This guide helps developers set up and run Year View locally.
 
 ## Requirements
 
-- **Xcode 15.0+** (required for iOS 17 / macOS 14 SDK)
-- **macOS Sonoma 14.0+** (for macOS app development)
-- **iOS 17.0+ device or simulator**
-- **Apple Developer account** (for device testing and calendar access)
+- **Xcode 26 or newer** recommended; install on a supported development Mac.
+- **Supported app deployment targets:** macOS 14+, iOS/iPadOS 17+.
+- **Apple Developer account** for signed device builds, archives and distribution; not required for unsigned CI builds or hosted unit tests.
+- **Python 3** for asset and Info.plist validation.
 
 ## Quick Start
 
@@ -65,7 +65,18 @@ year-view/
 xcodebuild test \
   -project YearView.xcodeproj \
   -scheme YearView \
-  -destination 'platform=macOS'
+  -destination 'platform=macOS' \
+  -derivedDataPath .derivedData \
+  CODE_SIGNING_ALLOWED=NO CODE_SIGNING_REQUIRED=NO CODE_SIGN_IDENTITY=''
+
+python3 scripts/check_project.py
+python3 scripts/check_project.py --app .derivedData/Build/Products/Debug/YearView.app
+
+# iOS simulator compile smoke (does not launch the simulator)
+xcodebuild build -project YearView.xcodeproj -scheme YearView \
+  -destination 'generic/platform=iOS Simulator' -sdk iphonesimulator \
+  -derivedDataPath .derivedData \
+  CODE_SIGNING_ALLOWED=NO CODE_SIGNING_REQUIRED=NO CODE_SIGN_IDENTITY=''
 ```
 
 ## Calendar Access
@@ -96,8 +107,9 @@ are included.
 
 For development without real calendar data, you can:
 
-1. Create test events in the iOS Simulator's Calendar app
-2. Use the preview data in `CalendarEvent.preview` and `CalendarSource.previewList`
+1. Use an isolated iOS Simulator or separate OS test account with synthetic events, never personal calendars.
+2. Use the preview data in `CalendarEvent.preview` and `CalendarSource.previewList` and the hosted unit tests for calendar ranges, event layout, search and navigation.
+3. Do not grant Calendar access to an unsigned build on the development account. For an end-to-end fresh-install permission test, use an isolated test device/account.
 
 ## Google Calendar Prototype
 
@@ -117,7 +129,7 @@ EventKit.
 ### Build errors with @Observable
 
 Ensure you're using:
-- Xcode 15.0 or later
+- Xcode 26 or newer recommended; @Observable requires at least Swift 5.9
 - iOS 17.0 / macOS 14.0 deployment target
 - Swift 5.9 or later
 

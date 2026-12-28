@@ -81,6 +81,8 @@ final class CalendarViewModel {
     // MARK: - EventKit Change Observation
 
     private func startObservingEventStoreChanges() {
+        // ContentView can reappear or open in multiple windows. Keep exactly one observer.
+        stopObservingEventStoreChanges()
         // Observe changes to the event store (events added/modified/deleted in Calendar app)
         eventStoreObserver = eventKitService.startObservingChanges { [weak self] in
             guard let self = self else { return }

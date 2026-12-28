@@ -23,12 +23,10 @@ jobs:
             target: YearView
             sdk: iphonesimulator
             destination: generic/platform=iOS Simulator
-            product_path: Debug-iphonesimulator/YearView.app
           - name: macOS - App
             target: YearView
             sdk: macosx
             destination: generic/platform=macOS
-            product_path: Debug/YearView.app
 
     steps:
       - name: Checkout
@@ -57,8 +55,12 @@ jobs:
             | tee xcodebuild.log
 
       - name: Verify built app metadata
+        env:
+          SDK: ${{ matrix.sdk }}
         run: |
-          python3 scripts/check_project.py --app ".derivedData/Build/Products/${{ matrix.product_path }}"
+          products=Debug
+          if [[ "$SDK" == "iphonesimulator" ]]; then products=Debug-iphonesimulator; fi
+          python3 scripts/check_project.py --app ".derivedData/Build/Products/$products/YearView.app"
 
   test:
     runs-on: macos-26
